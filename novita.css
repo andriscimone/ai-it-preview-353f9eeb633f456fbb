@@ -7501,3 +7501,68 @@ body.pacing-news-awake::after {
   .lattice-papers li { grid-template-columns: 36px minmax(0, 1fr); }
   .lattice-story .lattice-note { padding: 17px; }
 }
+
+/* N22 · Groktimus e Kyber Galaxy (1 dicembre 2026) */
+.news-day-sxsi { --day-accent: #ffb86b; }
+.sxsi-story { color: var(--ink); background: var(--cream); }
+.sxsi-story .sxsi-section { padding: clamp(24px, 4vw, 46px) clamp(18px, 4.5vw, 58px); border-bottom: 1px solid var(--line); }
+.sxsi-story .sxsi-intro { background: var(--paper-deep); }
+.sxsi-story .sxsi-orbit { border-top: 3px solid var(--ink); background: var(--paper-deep); }
+.sxsi-story .sxsi-kicker { display: block; margin-bottom: 12px; color: var(--muted); font: 500 .78rem/1.5 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.sxsi-story h3 { max-width: 850px; margin: 0 0 22px; font: 400 clamp(29px, 3.4vw, 43px)/1.08 var(--serif); letter-spacing: -.025em; }
+.sxsi-story p { max-width: 85ch; margin: 0 0 17px; font-size: 1rem; line-height: 1.75; overflow-wrap: break-word; }
+.sxsi-story p:last-child { margin-bottom: 0; }
+.sxsi-story a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.sxsi-story a:hover { text-decoration-thickness: 2px; }
+.sxsi-story h4 { margin: 0 0 9px; font: 600 1.05rem/1.4 var(--sans); }
+.sxsi-story .sxsi-note { margin-top: 26px; padding: 20px 22px; border-left: 4px solid var(--chart-primary); background: var(--paper); }
+.sxsi-note > strong { display: block; margin-bottom: 8px; font-size: 1rem; }
+.sxsi-story .sxsi-note p { font-size: .95rem; }
+.sxsi-timeline { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.sxsi-timeline li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sxsi-timeline time { color: var(--muted); font: 500 .82rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .03em; }
+.sxsi-timeline strong { display: block; margin-bottom: 6px; font: 600 1rem/1.45 var(--sans); }
+.sxsi-story .sxsi-timeline p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.6; }
+.sxsi-timeline li.is-now { margin: 0 -14px; padding-inline: 14px; background: color-mix(in srgb, var(--day-accent, #ffb86b) 26%, transparent); }
+.sxsi-timeline li.is-now time { color: var(--ink); }
+.sxsi-flow { display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1.2fr) 34px minmax(0, 1fr); grid-template-areas: ". . top . ." "a x b y c"; gap: 14px 0; align-items: stretch; margin: 6px 0 30px; }
+.sxsi-flow-box, .sxsi-flow-top { padding: 16px 16px 18px; border: 1px solid var(--line); background: var(--paper); }
+.sxsi-flow > :nth-child(1) { grid-area: a; }
+.sxsi-flow > :nth-child(2) { grid-area: x; }
+.sxsi-flow > :nth-child(3) { grid-area: b; }
+.sxsi-flow > :nth-child(4) { grid-area: y; }
+.sxsi-flow > :nth-child(5) { grid-area: c; }
+.sxsi-flow-top { grid-area: top; position: relative; border-style: dashed; }
+.sxsi-flow-top::after { content: "↓"; position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); color: var(--muted); font: 500 .9rem/1 var(--mono); background: var(--cream); padding: 0 4px; }
+.sxsi-flow-box.is-core { border: 2px solid var(--ink); background: color-mix(in srgb, var(--day-accent, #ffb86b) 22%, var(--paper)); }
+.sxsi-flow span { display: block; margin-bottom: 6px; color: var(--muted); font: 500 .7rem/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.sxsi-flow strong { display: block; margin-bottom: 6px; font: 400 1.35rem/1.15 var(--serif); }
+.sxsi-flow small { display: block; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.sxsi-flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--muted); font: 500 1.1rem/1 var(--mono); }
+.sxsi-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 25px 0; border-block: 1px solid var(--line); }
+.sxsi-stats > div { padding: 23px 16px; border-right: 1px solid var(--line); }
+.sxsi-stats > div:first-child { padding-left: 0; }
+.sxsi-stats > div:last-child { border-right: 0; }
+.sxsi-stats dt { margin-bottom: 11px; font: 400 clamp(26px, 3vw, 39px)/1 var(--serif); }
+.sxsi-stats dd { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+.sxsi-reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 26px 0; }
+.sxsi-reading > div { border-top: 2px solid var(--chart-primary); padding-top: 18px; }
+.sxsi-reading ul { margin: 0; padding-left: 1.1em; }
+.sxsi-reading li { margin-bottom: 9px; font-size: .95rem; line-height: 1.65; }
+.sxsi-story .news-item-footer { gap: 22px; background: var(--cream); }
+.sxsi-story .news-item-footer p { font-size: .875rem; }
+.sxsi-story .news-item-footer a, .sxsi-story .news-item-close { font-size: .8rem; line-height: 1.5; min-height: 44px; }
+@media (max-width: 700px) {
+  .sxsi-timeline li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .sxsi-flow { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "x" "b" "y" "c" "top"; gap: 6px; }
+  .sxsi-flow-top { margin-top: 14px; }
+  .sxsi-flow-top::after { content: none; }
+  .sxsi-flow-arrow { transform: rotate(90deg); min-height: 26px; }
+  .sxsi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sxsi-stats > div { padding: 18px 12px; }
+  .sxsi-stats > div:nth-child(2n) { border-right: 0; }
+  .sxsi-stats > div:nth-child(2n + 1) { padding-left: 0; }
+  .sxsi-stats > div:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  .sxsi-reading { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sxsi-story .sxsi-note { padding: 17px; }
+}
