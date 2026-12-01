@@ -7447,3 +7447,57 @@ body.pacing-news-awake::after {
   .navier-chart-reading { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .navier-story .navier-note { padding: 17px; }
 }
+
+/* N21 · Reticoli quantistici (30 novembre 2026) */
+.news-day-lattice { --day-accent: #9fe3c8; }
+.lattice-story { color: var(--ink); background: var(--cream); }
+.lattice-story .lattice-section { padding: clamp(24px, 4vw, 46px) clamp(18px, 4.5vw, 58px); border-bottom: 1px solid var(--line); }
+.lattice-story .lattice-intro { background: var(--paper-deep); }
+.lattice-story .lattice-kicker { display: block; margin-bottom: 12px; color: var(--muted); font: 500 .78rem/1.5 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.lattice-story h3 { max-width: 850px; margin: 0 0 22px; font: 400 clamp(29px, 3.4vw, 43px)/1.08 var(--serif); letter-spacing: -.025em; }
+.lattice-story p { max-width: 85ch; margin: 0 0 17px; font-size: 1rem; line-height: 1.75; overflow-wrap: break-word; }
+.lattice-story p:last-child { margin-bottom: 0; }
+.lattice-story a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.lattice-story a:hover { text-decoration-thickness: 2px; }
+.lattice-story code { font: 500 .88em/1 var(--mono); }
+.lattice-story h4 { margin: 0 0 9px; font: 600 1.05rem/1.4 var(--sans); }
+.lattice-story .lattice-note { margin-top: 26px; padding: 20px 22px; border-left: 4px solid var(--chart-primary); background: var(--paper); }
+.lattice-note > strong { display: block; margin-bottom: 8px; font-size: 1rem; }
+.lattice-story .lattice-note p { font-size: .95rem; }
+.lattice-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 25px 0; border-block: 1px solid var(--line); }
+.lattice-stats > div { padding: 23px 16px; border-right: 1px solid var(--line); }
+.lattice-stats > div:first-child { padding-left: 0; }
+.lattice-stats > div:last-child { border-right: 0; }
+.lattice-stats dt { margin-bottom: 11px; font: 400 clamp(26px, 3vw, 39px)/1 var(--serif); }
+.lattice-stats dd { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.lattice-papers { margin: 0 0 26px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.lattice-papers li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.lattice-papers li > span { color: var(--muted); font: 500 .9rem/1.6 var(--mono); }
+.lattice-papers strong { display: block; margin-bottom: 6px; font: 600 1rem/1.45 var(--sans); }
+.lattice-story .lattice-papers p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.6; }
+.lattice-table-wrap { margin: 26px 0; overflow-x: auto; }
+.lattice-table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: .95rem; }
+.lattice-table caption { margin-bottom: 12px; color: var(--muted); font-size: .875rem; line-height: 1.6; text-align: left; caption-side: top; }
+.lattice-table th, .lattice-table td { padding: 13px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.lattice-table thead th { color: var(--muted); font: 500 .75rem/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+.lattice-table tbody th { font-weight: 600; }
+.lattice-table td { font-family: var(--mono); }
+.lattice-table .lattice-row-attack { background: color-mix(in srgb, var(--day-accent, #9fe3c8) 28%, transparent); }
+.lattice-reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 26px 0; }
+.lattice-reading > div { border-top: 2px solid var(--chart-primary); padding-top: 18px; }
+.lattice-reading ul { margin: 0; padding-left: 1.1em; }
+.lattice-reading li { margin-bottom: 9px; font-size: .95rem; line-height: 1.65; }
+.lattice-story .lattice-context { border-top: 3px solid var(--ink); background: var(--paper-deep); }
+.lattice-story .news-item-footer { gap: 22px; background: var(--cream); }
+.lattice-story .news-item-footer p { font-size: .875rem; }
+.lattice-story .news-item-footer a, .lattice-story .news-item-close { font-size: .8rem; line-height: 1.5; min-height: 44px; }
+@media (max-width: 700px) {
+  .lattice-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lattice-stats > div { padding: 18px 12px; }
+  .lattice-stats > div:nth-child(2n) { border-right: 0; }
+  .lattice-stats > div:nth-child(2n + 1) { padding-left: 0; }
+  .lattice-stats > div:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  .lattice-reading { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lattice-papers li { grid-template-columns: 36px minmax(0, 1fr); }
+  .lattice-story .lattice-note { padding: 17px; }
+}

@@ -14,7 +14,7 @@
     <title>Novità — AI.it</title>
     <script>(() => { try { const saved = localStorage.getItem("aiit-theme"); const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = saved || preferred; } catch (_) { document.documentElement.dataset.theme = "light"; } })();</script>
     <link rel="stylesheet" href="styles.css?v=news-list-3" />
-    <link rel="stylesheet" href="novita.css?v=41" />
+    <link rel="stylesheet" href="novita.css?v=42" />
     <link rel="stylesheet" href="editorial.css?v=20260904" />
   </head>
   <body class="detail-page news-page news-list-page">
@@ -29,7 +29,105 @@
       </header>
 
       <section class="news-list" id="feed" aria-labelledby="feed-title">
-        <header class="news-list-head"><h2 id="feed-title">Giorno per giorno</h2><span>17 giorni · 20 notizie</span></header>
+        <header class="news-list-head"><h2 id="feed-title">Giorno per giorno</h2><span>18 giorni · 21 notizie</span></header>
+
+        <section class="news-day news-day-lattice" aria-labelledby="day-2026-11-30">
+          <header class="news-day-head">
+            <time datetime="2026-11-30" id="day-2026-11-30"><strong>30 novembre</strong><span>2026</span></time>
+            <span class="news-day-count">1 notizia</span>
+          </header>
+          <div class="news-day-items">
+            <details class="news-list-item news-list-item-lattice" id="n21-reticoli-quantistici">
+              <summary aria-labelledby="lattice-title">
+                <span class="news-item-meta"><b>N21</b><span class="news-item-topic">Crittografia × ricerca AI</span><span class="news-item-status"><i></i> Anthropic · Lean pubblico, revisione in corso</span></span>
+                <span class="news-item-title" id="lattice-title">Claude trova un algoritmo quantistico contro i reticoli strutturati. ML-KEM e ML-DSA reggono, per ora</span>
+                <span class="news-item-deck">Anthropic pubblica quattro articoli sui reticoli, con risultati attribuiti a un modello Claude interno e 132 teoremi principali verificati in Lean 4. Il primo descrive un algoritmo quantistico quasi-polinomiale per Module-LWE, il problema alla base dei nuovi standard NIST. È «galattico»: ai parametri reali resta lontanissimo da un attacco.</span>
+                <span class="news-item-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="news-item-body lattice-story">
+                <section class="lattice-section lattice-intro" aria-labelledby="lattice-result-title">
+                  <span class="lattice-kicker">L’annuncio · 30 novembre 2026</span>
+                  <h3 id="lattice-result-title">Una crepa teorica nella matematica scelta per resistere ai computer quantistici</h3>
+                  <p>Anthropic ha <a href="https://x.com/AnthropicAI/status/2127538548119339339" target="_blank" rel="noreferrer">annunciato</a> quattro articoli sulla crittografia basata sui reticoli, pubblicati con la loro formalizzazione nel <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noreferrer">repository <code>formal-math</code></a>. Il README attribuisce i risultati a un <strong>modello Claude interno di ricerca, non rilasciato</strong>; anche le dimostrazioni in Lean sono state scritte da modelli AI.</p>
+                  <p>Il risultato principale è un algoritmo <strong>quantistico</strong> che risolve istanze casuali di <strong>Module-LWE</strong> in tempo quasi-polinomiale, su una famiglia di anelli molto usata in crittografia. Module-LWE è l’ipotesi di difficoltà su cui poggiano <strong>ML-KEM</strong> (FIPS 203), lo scambio di chiavi post-quantistico già attivo in molti browser, e in parte <strong>ML-DSA</strong> (FIPS 204), lo standard per le firme digitali.</p>
+                  <aside class="lattice-note"><strong>Stato della notizia</strong><p>Articoli, codice e dimostrazioni sono pubblici. Il primo articolo dichiara esplicitamente che gli algoritmi non sono pratici per i parametri di ML-KEM e ML-DSA. Qui riportiamo il risultato annunciato e il suo perimetro: abbiamo letto abstract, sezioni sui parametri e README; non abbiamo verificato le dimostrazioni né eseguito il progetto Lean.</p></aside>
+                </section>
+
+                <section class="lattice-section" aria-labelledby="lattice-explainer-title">
+                  <span class="lattice-kicker">La domanda matematica</span>
+                  <h3 id="lattice-explainer-title">Perché “strutturati” è la parola chiave</h3>
+                  <p>Un <strong>reticolo</strong> è una griglia regolare di punti in uno spazio con centinaia di dimensioni. Problemi come trovare il punto più vicino a un bersaglio o il vettore più corto sono ritenuti difficili anche per un computer quantistico: per questo il NIST li ha scelti per sostituire RSA e le curve ellittiche. <strong>LWE</strong> (<em>Learning With Errors</em>) traduce questa difficoltà in un sistema di equazioni lineari volutamente “sporcate” da piccoli errori.</p>
+                  <p>Gli standard non usano reticoli generici. Usano reticoli <strong>strutturati</strong>, costruiti su anelli di polinomi come <em>Z[x]/(x<sup>n</sup>+1)</em>, perché questa simmetria rende chiavi e calcoli molto più compatti. Da anni si discute se la stessa simmetria possa diventare un appiglio per un attaccante. Il nuovo algoritmo è la risposta più forte finora a quella domanda: sfrutta proprio la struttura algebrica, e il suo vantaggio cresce con il <strong>grado n</strong> dell’anello.</p>
+                  <p>Sui reticoli <strong>senza struttura</strong> il risultato non dice nulla di nuovo: il paper precisa che nel caso generico i limiti ottenuti non danno alcun algoritmo sub-esponenziale per LWE e SIS.</p>
+                </section>
+
+                <section class="lattice-section" aria-labelledby="lattice-numbers-title">
+                  <span class="lattice-kicker">Il pacchetto pubblicato</span>
+                  <h3 id="lattice-numbers-title">Quattro articoli, una formalizzazione completa</h3>
+                  <dl class="lattice-stats">
+                    <div><dt>283 pagine</dt><dd>il primo articolo, quello dell’algoritmo quantistico</dd></div>
+                    <div><dt>132 + 190</dt><dd>enunciati principali e intermedi verificati in Lean 4</dd></div>
+                    <div><dt>3 assiomi</dt><dd>gli standard di Lean: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></dd></div>
+                    <div><dt>21</dt><dd>crittografi del gruppo esterno che ha esaminato i risultati</dd></div>
+                  </dl>
+                  <ol class="lattice-papers">
+                    <li><span>01</span><div><strong>Algoritmi quantistici quasi-polinomiali “galattici” per reticoli interi e modulari</strong><p>L’attacco. Oltre a Module-LWE, approssima i problemi SVP, SIVP e CVP sui reticoli modulari di rango basso e trova la chiave in alcuni reticoli NTRU.</p></div></li>
+                    <li><span>02</span><div><strong>Search SVP approssimato si riduce a SIS e SIVP e, quantisticamente, a LWE e GapSVP</strong><p>Rafforza le fondamenta: risponde a una domanda aperta di Lyubashevsky e Micciancio sulla sicurezza degli schemi basati su SIS.</p></div></li>
+                    <li><span>03</span><div><strong>Un inverso del <em>dual attack</em> e un’equivalenza quantistica fra SIVP e LWE</strong><p>Lega più strettamente la sicurezza della cifratura di Regev alla difficoltà dei problemi sui reticoli nel caso peggiore.</p></div></li>
+                    <li><span>04</span><div><strong>Cifratura a chiave pubblica da GapSVP entro Õ(n), con riduzione classica</strong><p>Migliora i fattori di approssimazione delle riduzioni classiche note per la cifratura, un problema aperto indicato da Bennett.</p></div></li>
+                  </ol>
+                  <p>Gli articoli 2, 3 e 4 vanno nella direzione opposta al primo: aumentano la fiducia nella crittografia su reticoli <strong>non strutturati</strong>. Secondo la <a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html" target="_blank" rel="noreferrer">ricostruzione di The Hacker News</a>, Anthropic ha anche provato a trasformare l’algoritmo in un attacco pratico senza riuscirci, e non ha trovato miglioramenti per gli attacchi classici sui sistemi in uso.</p>
+                </section>
+
+                <section class="lattice-section" aria-labelledby="lattice-galactic-title">
+                  <span class="lattice-kicker">Perché gli standard reggono</span>
+                  <h3 id="lattice-galactic-title">“Galattico”: veloce sulla carta, inutilizzabile alle dimensioni reali</h3>
+                  <p>In informatica un algoritmo è <strong>galattico</strong> quando batte gli altri solo per input di dimensioni astronomiche. Il tempo garantito dal teorema formalizzato cresce come <em>2<sup>c·k<sup>8</sup>·(log n)<sup>2</sup></sup></em>: quasi-polinomiale nel grado n, ma con un esponente che esplode con il rango k. Il paper fa il conto per ML-KEM-512: alcune istanze intermedie richiedono reticoli di dimensione <strong>superiore a 2<sup>10.400</sup></strong>.</p>
+                  <div class="lattice-table-wrap">
+                    <table class="lattice-table">
+                      <caption>Gli standard fissano il grado e aumentano il rango. L’attacco guadagna terreno quando cresce il grado.</caption>
+                      <thead><tr><th scope="col">Schema</th><th scope="col">Grado n</th><th scope="col">Rango k</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">ML-KEM-512 / 768 / 1024</th><td>256</td><td>2 / 3 / 4</td></tr>
+                        <tr><th scope="row">ML-DSA-44 / 65 / 87</th><td>256</td><td>4 / 6 / 8</td></tr>
+                        <tr class="lattice-row-attack"><th scope="row">Dove l’algoritmo è efficiente</th><td>n → ∞</td><td>rango fisso o polilogaritmico</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>Il gruppo di revisione esterno, citato da <a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html" target="_blank" rel="noreferrer">The Hacker News</a>, stima che nemmeno 2<sup>1000</sup> operazioni quantistiche basterebbero contro i parametri più piccoli di ML-KEM e ML-DSA. Il rischio, quindi, non riguarda le chiavi di oggi. Riguarda la <strong>direzione</strong>: i risultati “galattici” in passato sono stati spesso migliorati, e la struttura algebrica degli standard ora ha un punto debole teorico dimostrato.</p>
+                </section>
+
+                <section class="lattice-section" aria-labelledby="lattice-review-title">
+                  <span class="lattice-kicker">Chi ha controllato prima della pubblicazione</span>
+                  <h3 id="lattice-review-title">Un gruppo di crittografi esterni e il governo degli Stati Uniti</h3>
+                  <p>Anthropic ha inviato le bozze a crittografi esterni e al governo statunitense prima del rilascio. Il <a href="https://cirg.org/statements/1/" target="_blank" rel="noreferrer">Cryptography Incident Review Group</a> (CIRG), formato da 21 ricercatori accademici e dell’industria, fra cui membri di Stanford, MIT, EPFL e IBM Research, ha ricevuto i risultati il 16 novembre. La sua valutazione iniziale: l’attacco è di scala “galattica”, ma è probabile che venga migliorato.</p>
+                  <div class="lattice-reading">
+                    <div><h4>Le raccomandazioni del CIRG</h4><ul><li>Continuare la migrazione alla crittografia post-quantistica.</li><li>Usare il livello di sicurezza più alto che l’applicazione sopporta.</li><li>Combinare schemi con basi matematiche diverse e progettare sistemi in cui un algoritmo si sostituisce in fretta.</li><li>Standardizzare famiglie a chiave pubblica più varie, anche a costo di efficienza.</li></ul></div>
+                    <div><h4>Le prime reazioni</h4><ul><li><a href="https://scottaaronson.blog/?p=10405" target="_blank" rel="noreferrer">Scott Aaronson</a>, anche assumendo il risultato corretto, conclude che la cifratura attuale non è in pericolo imminente.</li><li>Nadim Kobeissi, che ha visto i risultati in anteprima, ha parlato su X di un risultato «deeply remarkable».</li><li>Cloudflare dichiara intatte le protezioni post-quantistiche già distribuite e prosegue il rilascio.</li></ul></div>
+                  </div>
+                  <p>Nei giorni precedenti erano circolate voci su un presunto crollo di RSA-2048 da parte di un laboratorio AI. Gli articoli riguardano i reticoli e non contengono nulla su RSA.</p>
+                </section>
+
+                <section class="lattice-section lattice-context" aria-labelledby="lattice-july-title">
+                  <span class="lattice-kicker">Il precedente · 28 luglio 2026</span>
+                  <h3 id="lattice-july-title">Quattro mesi fa era caduto HAWK</h3>
+                  <p>A luglio Anthropic aveva già <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses" target="_blank" rel="noreferrer">pubblicato</a> due attacchi trovati da Claude Mythos Preview. Il primo colpiva <strong>HAWK</strong>, schema di firma post-quantistico al terzo turno della selezione NIST: in circa 60 ore e con circa 100.000 dollari di API, il costo stimato per recuperare la chiave di HAWK-256 era sceso da 2<sup>64</sup> a 2<sup>38</sup>. Il giorno dopo il team di HAWK ha <a href="https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/2r2u6SbHun4/m/03gmK2xhCQAJ" target="_blank" rel="noreferrer">ritirato la candidatura</a>. Il secondo rendeva da 200 a 800 volte più rapido un attacco noto ad AES-128 ridotto a 7 round su 10.</p>
+                  <p>Le differenze contano. HAWK era un candidato, non uno standard, e l’attacco recuperava davvero una chiave, sul parametro di prova HAWK-256, in poche ore su un singolo server. Il risultato di novembre tocca la matematica di due standard già in uso, ma solo in teoria e solo con un computer quantistico di dimensioni irrealizzabili.</p>
+                  <aside class="lattice-note"><strong>Il punto ancora aperto</strong><p>A luglio Anthropic aveva previsto che il collo di bottiglia della ricerca si sarebbe spostato dalla scoperta alla verifica. Lean riduce il problema: controlla meccanicamente ogni passaggio. Non lo elimina: il README chiede al lettore di giudicare se gli enunciati formalizzati dicano davvero ciò che dicono gli articoli. Restano da chiarire anche il nome del modello usato, il costo del calcolo e il ruolo dei ricercatori umani.</p></aside>
+                </section>
+                <footer class="news-item-footer">
+                  <p>Fonti consultate il 2 dicembre 2026. Notizia in sviluppo: articoli e formalizzazione sono di Anthropic; valutazioni del CIRG e reazioni esterne sono riportate come tali.</p>
+                  <div>
+                    <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noreferrer">Articoli e Lean ↗</a>
+                    <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" target="_blank" rel="noreferrer">Paper 1 (PDF) ↗</a>
+                    <a href="https://cirg.org/statements/1/" target="_blank" rel="noreferrer">Dichiarazione CIRG ↗</a>
+                    <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noreferrer">FIPS 203 · ML-KEM ↗</a>
+                  </div>
+                </footer>
+              </div>
+            </details>
+          </div>
+        </section>
 
         <section class="news-day news-day-navier" aria-labelledby="day-2026-09-08">
           <header class="news-day-head">
